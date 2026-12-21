@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>cube-m4st3r/.github:renovate-base"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Base image in execution-environment.yml",
+      "managerFilePatterns": ["/^execution-environment\\.ya?ml$/"],
+      "matchStrings": ["base_image:\\s*\\n\\s*name:\\s*(?<depName>[^\\s:]+):(?<currentValue>[^\\s]+)"],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "ansible-core and ansible-runner pins in execution-environment.yml",
+      "managerFilePatterns": ["/^execution-environment\\.ya?ml$/"],
+      "matchStrings": ["package_pip:\\s*(?<depName>ansible-(?:core|runner))==(?<currentValue>[^\\s]+)"],
+      "datasourceTemplate": "pypi"
+    }
+  ]
+}

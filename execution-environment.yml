@@ -1,0 +1,36 @@
+---
+# Execution environment for the homelab: one image with Ansible, the collections
+# and the tools every playbook run needs. Build it locally with:
+#   ansible-builder build --tag homelab-ee:dev
+# CI builds it on every push and publishes it to ghcr.io/cube-m4st3r/homelab-ee.
+version: 3
+
+images:
+  base_image:
+    name: registry.fedoraproject.org/fedora:44
+
+dependencies:
+  python_interpreter:
+    package_system: python3
+    python_path: /usr/bin/python3
+  ansible_core:
+    package_pip: ansible-core==2.22.1
+  ansible_runner:
+    package_pip: ansible-runner==2.4.3
+  galaxy: requirements.yml
+  python: requirements.txt
+  system: bindep.txt
+
+options:
+  tags:
+    - homelab-ee:local
+
+additional_build_steps:
+  # bindep.txt only reaches the final image; the galaxy stage needs git to fetch
+  # cube_m4st3r.homelab from GitHub.
+  prepend_galaxy:
+    - RUN $PKGMGR install -y git-core && $PKGMGR clean all
+  append_final:
+    - LABEL org.opencontainers.image.title="homelab-ee"
+    - LABEL org.opencontainers.image.description="Ansible execution environment for the cube-m4st3r homelab"
+    - RUN ansible --version && ansible-galaxy collection list

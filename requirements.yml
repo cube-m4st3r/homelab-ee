@@ -1,0 +1,12 @@
+---
+# Ansible collections baked into the image. Renovate bumps the pinned versions.
+collections:
+  - name: containers.podman
+    version: 1.21.2
+  - name: community.general
+    version: 14.1.0
+  - name: ansible.posix
+    version: 2.2.2
+  - name: https://github.com/cube-m4st3r/ansible-collection-homelab.git
+    type: git
+    version: main # pin a release tag once there is one

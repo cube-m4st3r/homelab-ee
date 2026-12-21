@@ -1,0 +1,3 @@
+# System packages (bindep format). [platform:rpm] = install on Fedora/RHEL-like images.
+git [platform:rpm]
+openssh-clients [platform:rpm]

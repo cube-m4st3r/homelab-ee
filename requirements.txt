@@ -1,0 +1,2 @@
+# Python packages for the image (ansible-core and ansible-runner are set in execution-environment.yml)
+ansible-lint==26.11.1
