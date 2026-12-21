@@ -1,0 +1,12 @@
+# ansible-builder output (generated build context)
+context/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Tool caches
+.cache/
