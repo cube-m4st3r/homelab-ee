@@ -1,0 +1,30 @@
+---
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1" # Mondays: rebuild for base image and package fixes
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: cube-m4st3r/.github/.github/workflows/pre-commit.yml@main
+
+  image:
+    needs: lint
+    uses: cube-m4st3r/.github/.github/workflows/container-image.yml@main
+    permissions:
+      contents: read
+      packages: write # push to GHCR
+      id-token: write # keyless cosign signing + provenance
+      attestations: write
+    with:
+      image-name: homelab-ee
+      ansible-builder: true
